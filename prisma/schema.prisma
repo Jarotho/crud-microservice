@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Cliente {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  rfc       String    @unique @db.VarChar(13)
+  correo    String
+  cp         String
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+}
